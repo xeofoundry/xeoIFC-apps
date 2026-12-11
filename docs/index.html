@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>xeoIFC Web</title>
     <link rel="icon" type="image/svg+xml" href="./xeokit-icon.svg?v=2" />
-    <script type="module" crossorigin src="./assets/main-Dw640sgw.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/viewer_wasm-CBVpZKox.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-DMK43L1l.css">
+    <script type="module" crossorigin src="./assets/main-DBdl6Jlf.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/viewer_wasm-Dxyv6OW3.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-CCOrN4-a.css">
   </head>
   <body>
     <div id="open-menu" role="menu" aria-label="Open file" hidden>
@@ -450,6 +450,9 @@
             <span id="draw-tools" role="group" aria-label="Draw tools">
               <button type="button" data-edit-tool="polygon" aria-pressed="false" title="Draw a polygon corner by corner: closed, it becomes a face; Enter ends it open, as a line. Drag the middle point of a line to bend it into a curve">Polygon</button>
             </span>
+            <label>Class <select id="edit-class" title="The IFC class of what is drawn or extruded next; with a sketch face or an element selected, its class: change it here"></select></label>
+            <label>In <select id="edit-parent" title="The storey that what is made next goes into (Auto: the one at its height); with a sketch face or an element selected, the storey it is in: change it here"></select></label>
+            <label id="edit-offset-label" title="Offset over the existing surface: how far a face with a building class lies in front of the surface of the model it is drawn on. At 0 it lies in that surface: there it is not seen and cannot be clicked" hidden>Offset <input id="edit-offset" type="number" min="0" step="1" value="1"><span>mm</span></label>
             <span id="edit-hint"></span>
             <button id="edit-undo" type="button" title="Undo the last edit (Ctrl+Z)" disabled>Undo</button>
             <button id="edit-redo" type="button" title="Redo (Ctrl+Y)" disabled>Redo</button>
