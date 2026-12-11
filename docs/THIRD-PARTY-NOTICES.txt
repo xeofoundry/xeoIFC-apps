@@ -71,7 +71,7 @@ https://github.com/LASzip/LASzip
 
 The `laz` crate is a Rust port of LASzip by Martin Isenburg / rapidlasso GmbH,
 licensed under the Apache License, Version 2.0. The Apache-2.0 text is
-reproduced with the `laz` crate's entry below.
+reproduced with the `laz` crate.
 
 ------------------------------------------------------------------------------
 @anthropic-ai/sdk - Anthropic API client (web viewer AI panel, web/src/ai.ts)
@@ -152,7 +152,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-AVEVA PDMS colour numbers (crates/viewer/wasm-formats/src/rvm.rs)
+AVEVA PDMS colour numbers - RVM material colours (crates/viewer/wasm-formats/src/rvm.rs)
 https://docs.cognite.com/cdf/3d/rvm-colors
 ------------------------------------------------------------------------------
 

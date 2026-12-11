@@ -1,4 +1,4 @@
-<!-- Generated file: edit the source in the dev repository. sha256:378ecfa2820070d1 -->
+<!-- Generated file: edit the source in the dev repository. sha256:d2789c70cfd77e9d -->
 <h1 align="center">
   <a href="https://xeofoundry.github.io/xeoIFC-apps/">
     <picture>
@@ -161,7 +161,8 @@ self-contained HTML viewer of each file, rendered views, and the load time and m
 
 ## Third-party software
 
-Each package lists the open-source components it contains in its own `THIRD-PARTY-NOTICES.txt`: the library packages and
-the desktop viewers the components compiled into `xeoifc.dll`, xeoIFC Web those of the WebAssembly modules and the
-application. The xeoIFC gpui packages add `THIRD-PARTY-NOTICES-gpui.txt` for the Rust crates of that application. The
+[LICENSE](LICENSE) lists the open-source components of the packages: those compiled into the native library
+(`xeoifc.dll`, in the library packages and the desktop viewers), the Rust crates of the xeoIFC gpui viewer and Qt.
+Each package carries the same `LICENSE` and the licence texts of the components it contains, one folder per component,
+in `third_party/licenses/lib/` (and `third_party/licenses/gpui/`, `third_party/licenses/qt/` in those viewers). The
 notices of xeoIFC Web: [THIRD-PARTY-NOTICES.txt](https://xeofoundry.github.io/xeoIFC-apps/THIRD-PARTY-NOTICES.txt)
