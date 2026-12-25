@@ -58,32 +58,39 @@ using (var done = JsonDocument.Parse(doneText))
         + $"{stats.GetProperty("triangles")} triangles, {seconds} s");
 }
 
-var request = JsonSerializer.Serialize(new
-{
-    op = "query.select",
-    doc = "m",
-    args = new Dictionary<string, object>
-    {
-        ["text"] = "is IfcWall and Pset_WallCommon.IsExternal = true",
-        ["select"] = new[] { "name", "storey.Name" },
-        ["includeRefs"] = true,
-        ["limit"] = 1000,
-    },
-});
-using var walls = JsonDocument.Parse(Xeo.Text(Xeo.xeoifc_call(s, request))!);
-if (!walls.RootElement.GetProperty("ok").GetBoolean())
-{
-    Console.Error.WriteLine(walls.RootElement.GetProperty("error").GetProperty("message").GetString());
-    return 1;
-}
-var result = walls.RootElement.GetProperty("result");
+var ids = new List<long>();
 string Shown(JsonElement value) => value.ValueKind == JsonValueKind.Null ? "None" : value.ToString(); // printed like Python
-foreach (var row in result.GetProperty("items").EnumerateArray())
+string? cursor = null;
+do // a page holds at most 1000 walls
 {
-    Console.WriteLine($"  {Shown(row.GetProperty("name"))} ({Shown(row.GetProperty("storey.Name"))})");
-}
-var ids = result.GetProperty("refs").EnumerateArray().Select(r => long.Parse(r.GetString()![1..])).ToArray(); // "#2093" -> 2093
-if (ids.Length == 0) // An empty export selection means the whole document, not an empty subset.
+    var request = JsonSerializer.Serialize(new
+    {
+        op = "query.select",
+        doc = "m",
+        args = new Dictionary<string, object?>
+        {
+            ["text"] = "is IfcWall and Pset_WallCommon.IsExternal = true",
+            ["select"] = new[] { "name", "storey.Name" },
+            ["includeRefs"] = true,
+            ["limit"] = 1000,
+            ["cursor"] = cursor,
+        },
+    });
+    using var walls = JsonDocument.Parse(Xeo.Text(Xeo.xeoifc_call(s, request))!);
+    if (!walls.RootElement.GetProperty("ok").GetBoolean())
+    {
+        Console.Error.WriteLine(walls.RootElement.GetProperty("error").GetProperty("message").GetString());
+        return 1;
+    }
+    var result = walls.RootElement.GetProperty("result");
+    foreach (var row in result.GetProperty("items").EnumerateArray())
+    {
+        Console.WriteLine($"  {Shown(row.GetProperty("name"))} ({Shown(row.GetProperty("storey.Name"))})");
+    }
+    ids.AddRange(result.GetProperty("refs").EnumerateArray().Select(r => long.Parse(r.GetString()![1..]))); // "#2093" -> 2093
+    cursor = result.GetProperty("nextCursor").GetString();
+} while (cursor != null);
+if (ids.Count == 0) // An empty export selection means the whole document, not an empty subset.
 {
     Console.WriteLine("0 external walls; no export written (any existing external-walls.ifc is unchanged)");
     Xeo.xeoifc_session_free(s);
@@ -100,7 +107,7 @@ var data = new byte[(int)length];
 Marshal.Copy(bytes, data, 0, data.Length);
 Xeo.xeoifc_free_bytes(bytes, length);
 File.WriteAllBytes("external-walls.ifc", data);
-Console.WriteLine($"{ids.Length} external walls -> external-walls.ifc ({data.Length / 1024} KB)");
+Console.WriteLine($"{ids.Count} external walls -> external-walls.ifc ({data.Length / 1024} KB)");
 Console.WriteLine($"evaluation marker: {(data.AsSpan().IndexOf("xeoIFC evaluation version"u8) >= 0 ? "True" : "False")}");
 Xeo.xeoifc_session_free(s);
 return 0;

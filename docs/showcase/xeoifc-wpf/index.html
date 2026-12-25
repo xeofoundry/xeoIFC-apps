@@ -195,7 +195,7 @@ public void Glue(nint viewport)
     <h2>4. The library from C#</h2>
 
     <p>The library has a plain C interface: functions, opaque handles, and UTF-8 JSON strings in and out.
-        <code>Interop/Native.cs</code> declares the 87 functions of the header with <code>LibraryImport</code>, and
+        <code>Interop/Native.cs</code> declares the functions it uses with <code>LibraryImport</code>, and
         <code>Interop/XeoIfc.cs</code> wraps them in three classes that free what the library returns: <code>Session</code>,
         <code>LoadJob</code> and <code>Viewer</code>. The two files do not use WPF; you can copy them into your own .NET
         project.</p>

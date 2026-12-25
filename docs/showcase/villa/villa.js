@@ -1,5 +1,5 @@
 // xeoIFC showcase: a furnished villa with pool, garden and terrain, modelled from ONE picture (villa.jpg).
-// Run:  xeoifc run villa.js --root .        (writes villa.ifc next to the script)
+// Run:  xeoifc run villa.js --root . --accept-terms        (writes villa.ifc into the current directory)
 // Metres. x = east, y = north (the pool lies south of the house), z = up. Ground floor = 0, pool deck = -0.85.
 
 // ------------------------------------------------------------------------------------------------ colours (r, g, b [, alpha])

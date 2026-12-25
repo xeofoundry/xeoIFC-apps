@@ -71,14 +71,19 @@ def call(op, args):
     return json.loads(text(call_raw(s, json.dumps({"op": op, "doc": "m", "args": args}).encode())))
 
 
-walls = call("query.select", {"text": "is IfcWall and Pset_WallCommon.IsExternal = true",
-                              "select": ["name", "storey.Name"], "includeRefs": True, "limit": 1000})
-if not walls["ok"]:
-    sys.exit(walls["error"]["message"])
-for row in walls["result"]["items"]:
-    print(f"  {row['name']} ({row['storey.Name']})")
+ids, cursor = [], None
+while True:  # a page holds at most 1000 walls
+    walls = call("query.select", {"text": "is IfcWall and Pset_WallCommon.IsExternal = true",
+                                  "select": ["name", "storey.Name"], "includeRefs": True, "limit": 1000, "cursor": cursor})
+    if not walls["ok"]:
+        sys.exit(walls["error"]["message"])
+    for row in walls["result"]["items"]:
+        print(f"  {row['name']} ({row['storey.Name']})")
+    ids += [int(ref[1:]) for ref in walls["result"]["refs"]]  # "#2093" -> 2093
+    cursor = walls["result"]["nextCursor"]
+    if cursor is None:
+        break
 
-ids = [int(ref[1:]) for ref in walls["result"]["refs"]]  # "#2093" -> 2093
 if not ids:  # An empty export selection means the whole document, not an empty subset.
     print("0 external walls; no export written (any existing external-walls.ifc is unchanged)")
     session_free(s)

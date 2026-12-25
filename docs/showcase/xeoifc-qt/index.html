@@ -83,7 +83,7 @@
 
     <p>The IFC work is done by <code>xeoifc.dll</code> (<code>libxeoifc.so</code> on Linux), the native library of xeoIFC. It reads
         the files, tessellates them, draws them into the application window, answers queries and writes IFC. The application uses
-        60 of the 67 functions of one plain C header. This page shows the calls, what the library can do and how fast it is.</p>
+        most functions of one plain C header. This page shows the calls, what the library can do and how fast it is.</p>
 
     <h2>1. The application</h2>
 
@@ -248,7 +248,7 @@ evaluation marker: True</code></pre>
     <h2>4. What the library can do</h2>
 
     <div class="wide"><table>
-        <tr><th>Document API</th><td>111 operations in 27 groups through <code>xeoifc_call</code>: queries, entities, property and
+        <tr><th>Document API</th><td>More than 100 operations in 27 groups through <code>xeoifc_call</code>: queries, entities, property and
             quantity sets, materials, classifications, types, spatial structure, placements, new elements with openings,
             transactions with undo and redo, validation, diff and merge. <code>api.describe</code> returns the whole API as JSON or
             as TypeScript declarations. A wrong call gets an answer with a hint, for example the allowed values of an
@@ -265,7 +265,7 @@ evaluation marker: True</code></pre>
             rectangle pick and hover; selection, visibility and transparency. Camera: orbit about the point under the cursor,
             anchored pan, zoom to the cursor, fit, view directions, save and restore. Sharp edges and 5 drafting line
             layers.</td></tr>
-        <tr><th>Interface</th><td>One C header with 67 functions. Any compiler and any language that can call C. One session or
+        <tr><th>Interface</th><td>One C header with about 100 functions. Any compiler and any language that can call C. One session or
             viewer per thread; load callbacks come from the job thread.</td></tr>
         <tr><th>Platforms</th><td>Windows x64 (<code>xeoifc.dll</code>); Linux x64 and arm64 (<code>libxeoifc.so</code>, glibc
             2.35 or newer). macOS: prepared, no library yet.</td></tr>

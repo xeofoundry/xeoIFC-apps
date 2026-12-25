@@ -175,7 +175,7 @@ fn mouse_move(&amp;mut self, event: &amp;MouseMoveEvent, _: &amp;mut Window, _: 
     <h2>4. The library from Rust</h2>
 
     <p>The library has a plain C interface: functions, opaque handles, and UTF-8 JSON strings in and out.
-        <code>src/ffi.rs</code> declares the 57 functions that the application uses, and <code>src/engine.rs</code> wraps them in
+        <code>src/ffi.rs</code> declares the functions that the application uses, and <code>src/engine.rs</code> wraps them in
         three types that free what the library returns: <code>Session</code>, <code>LoadJob</code> and <code>Viewer</code>.</p>
 
     <pre><code>#[link(name = "xeoifc.dll", kind = "dylib")]
