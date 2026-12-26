@@ -1,4 +1,4 @@
-<!-- Generated file: edit the source in the dev repository. sha256:86ab25d3d096fd72 -->
+<!-- Generated file: edit the source in the dev repository. sha256:42bdb2ed2b2c868f -->
 # xeoIFC examples
 
 The same small program in C, C# and Python on the native library (`xeoifc.dll` / `libxeoifc.so`, one plain C header).
@@ -33,17 +33,19 @@ Use `<sdk>` for the unpacked folder and `<library>` for the library file in it. 
 Microsoft Visual C++ Redistributable (VCRUNTIME140.dll); on Linux it needs glibc 2.35 or newer.
 
 A test model is [villa.ifc](https://xeofoundry.github.io/xeoIFC-apps/showcase/villa/villa.ifc) from the showcase: an
-IFC4 model with 14 external walls.
+IFC4 model with 42 external walls (the garden walls among them, which stand in no storey).
 
 ## Output
 
 ```text
-villa.ifc: 294 elements, 26018 triangles, 0.04 s
-  Front wall between the rooms (Ground floor)
-  Front wall, wing joint (Ground floor)
+villa.ifc: 627 elements, 54688 triangles, 0.05 s
+  Planter wall west of the steps (None)
   ...
-  First floor east wall (First floor)
-14 external walls -> external-walls.ifc (51 KB)
+  North wall, living room (Ground floor)
+  North wall, stair (Ground floor)
+  ...
+  Guest block roof parapet east (First floor)
+42 external walls -> external-walls.ifc (97 KB)
 evaluation marker: True
 ```
 

@@ -146,7 +146,7 @@ XeoIfcJob* job = xeoifc_load_start(s, "C:/models/villa.ifc", "{\"docId\":\"villa
 /* Every ~30 ms (a GUI timer): 0 running, 1 done, 2 failed, 3 cancelled */
 char* status = NULL;
 int state = xeoifc_job_poll(s, job, &amp;status);
-/* done: {"state":"done","docId":"villa","stats":{"elements":294,"triangles":26018,..},"tree":..} */
+/* done: {"state":"done","docId":"villa","stats":{"elements":627,"triangles":54688,..},"tree":..} */
 xeoifc_free_string(status);</code></pre>
 
     <h3>Draw into your window</h3>
@@ -236,13 +236,14 @@ ids = [int(ref[1:]) for ref in walls["result"]["refs"]]   # "#1022" -&gt; 1022
 export(s, json.dumps([{"docId": "m", "selection": ids}]).encode(), byref(out), byref(size), None)</code></pre>
 
     <pre><code>&gt; python external_walls.py xeoifc.dll villa.ifc
-villa.ifc: 294 elements, 26018 triangles, 0.04 s
-  Front wall between the rooms (Ground floor)
-  Front wall, wing joint (Ground floor)
-  Guest bedroom front wall west (Ground floor)
+villa.ifc: 627 elements, 54688 triangles, 0.05 s
+  Planter wall west of the steps (None)
   ...
-  First floor east wall (First floor)
-14 external walls -&gt; external-walls.ifc (51 KB)
+  North wall, living room (Ground floor)
+  North wall, stair (Ground floor)
+  ...
+  Guest block roof parapet east (First floor)
+42 external walls -&gt; external-walls.ifc (97 KB)
 evaluation marker: True</code></pre>
 
     <h2>4. What the library can do</h2>
@@ -275,12 +276,12 @@ evaluation marker: True</code></pre>
 
     <p>Load time of the library: read the file, make the geometry (openings cut) and pack it for the renderer, from
         <code>xeoifc_load_start</code> until <code>xeoifc_job_poll</code> returns 1. Median of 3 runs on a laptop with an AMD Ryzen 9
-        7940HS, Windows 11, xeoIFC 1.0.12.</p>
+        7940HS, Windows 11, xeoIFC 1.0.12 (the villa, which has grown since: xeoIFC 1.1.4, median of 7 runs).</p>
 
     <div class="wide"><table>
         <tr><th>Model</th><th>File</th><th>Entities</th><th>Elements</th><th>Triangles</th><th>Load time</th></tr>
-        <tr><td><a href="../villa/">Villa</a></td><td>0.7 MB, IFC 4</td><td class="number">7,555</td><td class="number">294</td>
-            <td class="number">26,018</td><td class="number">0.04 s</td></tr>
+        <tr><td><a href="../villa/">Villa</a></td><td>1.2 MB, IFC 4</td><td class="number">17,465</td><td class="number">627</td>
+            <td class="number">54,688</td><td class="number">0.05 s</td></tr>
         <tr><td><a href="../../Duplex.ifc">Duplex</a> apartment</td><td>2.4 MB, IFC 2x3</td><td class="number">38,898</td>
             <td class="number">239</td><td class="number">28,070</td><td class="number">0.18 s</td></tr>
         <tr><td><a href="../xeoifc-web/">Viadotto Acerno</a> bridge</td><td>8.4 MB .ifczip (33 MB IFC), IFC 4.3</td>
