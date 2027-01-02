@@ -203,9 +203,9 @@ unsafe extern "C" {
 match self.session.poll(&amp;job) {                          // xeoifc_job_poll: 0 running, 1 done, 2 failed, 3 cancelled
     Poll::Running { phase, done, total } =&gt; { /* status line */ }
     Poll::Done(status) =&gt; {
-        let pack = job.take_pack();                       // the tessellated model
-        let scene = viewer.set_scene(&amp;pack, add, placement.as_ref());
-        let tree = ModelTree::build(&amp;status["tree"], &amp;status["groupings"]);
+        let (tree, groupings) = (job.take_tree(), job.take_groupings());
+        let reading = std::thread::spawn(move || ModelTree::read(&amp;tree, &amp;groupings));
+        let scene = viewer.show_job(&amp;job, add, placement.as_ref());   // the tessellated model
         ...
     }
     ...

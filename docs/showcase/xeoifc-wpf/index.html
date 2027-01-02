@@ -257,12 +257,11 @@ private static void OnProgress(void* user, byte* phase, uint done, uint total)
 case 1: Finished?.Invoke(Take.Object(status)); break;
 
 // MainWindow, when the job has finished:
-using (var pack = job.TakePack())                                         // the tessellated model, in the memory of the library
-{
-    scene = pack == null ? -1 : viewer.SetScene(pack, _hub.Models.Count == 0 ? 0 : 1, placement);
-}
+ReadTree(docId, Path.GetFileName(path), job.TakeTree(), job.TakeGroupings());   // on a worker, while the picture appears
 ...
-Tree.AddModel(model, tree, Parse(status["groupings"]));</code></pre>
+var scene = viewer.ShowJob(job, _hub.Models.Count == 0 ? 0 : 1, placement);     // the tessellated model, inside the library
+...
+Tree.AddModel(model);</code></pre>
 
     <h3>Find elements</h3>
 

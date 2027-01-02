@@ -1,4 +1,4 @@
-<!-- Generated file: edit the source in the dev repository. sha256:d2789c70cfd77e9d -->
+<!-- Generated file: edit the source in the dev repository. sha256:a9537f3486af539b -->
 <h1 align="center">
   <a href="https://xeofoundry.github.io/xeoIFC-apps/">
     <picture>
@@ -137,7 +137,7 @@ Library details: [Native library](native/README.md). Every platform and recipe:
 
 | Showcase | What it shows |
 |---|---|
-| [The Garabit viaduct](https://xeofoundry.github.io/xeoIFC-apps/showcase/garabit/) | Eiffel's viaduct from his 1889 memoir and the IGN LiDAR survey: 9 federated IFC 4.3 files, an alignment, 33,000 plates and bars, 678,768 rivets, georeferenced, in xeoIFC Web |
+| [The Garabit viaduct](https://xeofoundry.github.io/xeoIFC-apps/showcase/garabit/) | Eiffel's viaduct from his 1889 memoir and the IGN LiDAR survey: 9 federated IFC 4.3 files, an alignment, 45,000 plates and bars, 678,768 rivets, georeferenced, in xeoIFC Web |
 | [A villa from one picture](https://xeofoundry.github.io/xeoIFC-apps/showcase/villa/) | A furnished villa with pool and terrain, written as IFC by a script that an AI assistant generated from one picture with the `xeoifc` command-line tool |
 | [xeoIFC Web](https://xeofoundry.github.io/xeoIFC-apps/showcase/xeoifc-web/), [Qt](https://xeofoundry.github.io/xeoIFC-apps/showcase/xeoifc-qt/), [gpui](https://xeofoundry.github.io/xeoIFC-apps/showcase/xeoifc-gpui/), [WPF](https://xeofoundry.github.io/xeoIFC-apps/showcase/xeoifc-wpf/) | The viewers, the library calls they make and measured load times |
 

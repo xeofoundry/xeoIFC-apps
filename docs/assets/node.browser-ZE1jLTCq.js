@@ -1,0 +1,1 @@
+import{A as o}from"./index-DMImgR_I.js";import"./main-CErS4rka.js";import"./viewer_wasm-tzbNzzF6.js";function n(e){return new Proxy({},{get(i,t){if(typeof t!="symbol")throw new o(`\`${e}.${t}\` is not available in this environment; it needs a Node.js-compatible runtime`)}})}const m=n("fs"),f=n("path");export{m as fs,f as path};

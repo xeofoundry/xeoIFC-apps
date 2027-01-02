@@ -168,11 +168,8 @@ const qreal dpr = devicePixelRatioF();               // sizes and positions are 
 const uint32_t w = std::lround(width() * dpr), h = std::lround(height() * dpr);
 XeoIfcViewer* v = xeoifc_viewer_create(winId(), display, w, h, nullptr);
 
-uint8_t* pack = nullptr;
-size_t len = 0;
-xeoifc_job_take_pack(job, &amp;pack, &amp;len);              // the tessellated model from the load job
-xeoifc_viewer_set_scene(v, pack, len, 0, nullptr);   // 0 replaces all models, 1 adds one
-xeoifc_free_bytes(pack, len);
+// The tessellated model from the load job, with its lines: 0 replaces all models, 1 adds one.
+xeoifc_viewer_show_job(v, job, 0, nullptr);
 xeoifc_job_free(job);
 
 // Draws only after a change. Mouse: xeoifc_viewer_orbit, _pan_to, _zoom. Resize: xeoifc_viewer_resize.

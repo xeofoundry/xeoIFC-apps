@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>xeoIFC Web</title>
     <link rel="icon" type="image/svg+xml" href="./xeokit-icon.svg?v=2" />
-    <script type="module" crossorigin src="./assets/main-BmLoh9XA.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/viewer_wasm-BUktLPwW.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-DUECsXfP.css">
+    <script type="module" crossorigin src="./assets/main-CErS4rka.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/viewer_wasm-tzbNzzF6.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-J8TLGOO2.css">
   </head>
   <body>
     <svg id="icons" width="0" height="0" aria-hidden="true">
@@ -101,6 +101,7 @@
             <a id="terrain-credit-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap contributors</a>
             <span id="terrain-credit-swisstopo">&copy; swisstopo</span>
             <span id="terrain-credit-ign" hidden>&copy; IGN</span>
+            <a id="terrain-credit-mapterhorn" href="https://mapterhorn.com/attribution" target="_blank" rel="noopener" hidden>&copy; Mapterhorn</a>
             <span id="terrain-credit-bav" hidden>&copy; BAV</span>
           </div>
           <div id="walk-pad" role="group" aria-label="Walk">
@@ -117,7 +118,7 @@
           <svg id="section-overlay" aria-hidden="true"></svg>
           <div id="view-hint">
             <div id="measure-status" aria-live="polite"></div>
-            <div id="section-handle-hint" role="status">Drag a circle to move its plane. Move grip relocates only the circle.</div>
+            <div id="section-handle-hint" role="status">Drag a double arrow to move its plane. Move grip relocates only the grip.</div>
             <div id="edit-hint"></div>
           </div>
           <div id="strip-panel" hidden>
@@ -224,6 +225,8 @@
               <label><input id="setting-terrain-visible" type="checkbox" checked aria-keyshortcuts="t" /> Terrain visible [t]</label>
               <div id="terrain-georef-warning" role="status" hidden></div>
               <label><span>Elevation</span><select id="setting-terrain-source" title="Source of the terrain heights">
+                <option value="auto">Automatic (Mapterhorn in Germany, else AWS)</option>
+                <option value="mapterhorn">Mapterhorn (Germany and more)</option>
                 <option value="terrarium">AWS Terrain Tiles (world)</option>
                 <option value="swisstopo">swisstopo swissALTI3D (CH, LI)</option>
                 <option value="ign">IGN RGE ALTI (France)</option>
@@ -237,6 +240,7 @@
                 <option value="height">Height colours</option>
                 <option value="color">Single colour</option>
               </select></label>
+              <label title="The terrain is loaded up to this distance from the model, on each side. A larger distance makes the heights coarser."><span>Distance around model</span><input id="setting-terrain-extent" type="number" min="0" max="10000" step="50" /><span>m</span></label>
               <details id="terrain-gis-layers"><summary id="terrain-gis-summary">GIS layers: none</summary><div id="terrain-gis-options" role="group" aria-label="GIS layers"></div></details>
               <label><span>GIS opacity</span><input id="setting-terrain-gis-opacity" aria-label="GIS opacity" type="range" min="0" max="100" step="1" /><output id="terrain-gis-opacity-value">80%</output></label>
               <div id="terrain-map-note" class="terrain-attribution"></div>
@@ -248,9 +252,8 @@
               <div id="terrain-identify-status" role="status"></div>
               <div id="terrain-identify-results"></div>
               <div class="terrain-attribution">Online Swiss layers: © swisstopo / BAV. Identify sends the clicked location to geo.admin.ch, never IFC geometry.</div>
-              <details id="terrain-advanced"><summary>Terrain extent, detail and placement</summary>
+              <details id="terrain-advanced"><summary>Terrain detail and placement</summary>
               <label><span>Max detail</span><input id="setting-terrain-zoom" type="range" min="10" max="20" step="1" title="Finest map zoom: SWISSIMAGE up to z20; national maps and OSM up to z19. GIS overlays up to z18 (enlarged above). Mesh detail is separate." /><output id="setting-terrain-zoom-value">z18</output></label>
-              <label><span>Grid size</span><input id="setting-terrain-extent" type="number" min="0" max="10000" step="50" /><span>m</span></label>
               <label><span>Height offset</span><input id="setting-terrain-height-offset" type="number" min="-500" max="500" step="0.5" /><span>m</span></label>
               <div id="terrain-position">Position: no model loaded</div>
               <label><span>Model EPSG</span><input id="setting-terrain-model-epsg" type="text" placeholder="e.g. 31467" autocomplete="off" spellcheck="false" /></label>
@@ -840,7 +843,7 @@
                 <div class="settings-check-row">
                   <label><input id="setting-sharp-edges" type="checkbox" /> Lines at sharp mesh edges</label>
                   <button id="setting-sharp-edges-compute" class="panel-secondary settings-default-button" type="button" disabled
-                    title="Sharp-edge lines are skipped on load for models over 40,000,000 triangles. Computes them for the last loaded model.">Compute edges now</button>
+                    title="On load, large models get no edge lines, or only those of their largest elements. This computes the rest; it takes more memory and slows the view down.">Compute edges now</button>
                 </div>
                 <h3 class="settings-group">Licence</h3>
                 <label title="Without a valid key exported files carry an 'Evaluation version' text; the key is kept in this browser"><span>Licence key</span><input id="licence-key" type="password" autocomplete="off" spellcheck="false" /></label>

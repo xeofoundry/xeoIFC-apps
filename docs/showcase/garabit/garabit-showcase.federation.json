@@ -23,57 +23,57 @@
       "url": "garabit-00-railway.ifczip",
       "load": true,
       "description": "Alignment (IfcAlignment, clothoids, cant), track and 1500 V DC catenary",
-      "bytes": 255475,
-      "sha256": "062999362beb70dead4a6eb24f136a91b94efa9da143867068a07a024cad0999"
+      "bytes": 255952,
+      "sha256": "6e7384bf2c2fd21004472987f24eb6afb6adbae630af3f7dc4ba04b43cabb76a"
     },
     {
       "url": "garabit-10-masonry.ifczip",
       "load": true,
       "description": "Approach viaducts, abutments, pier bases, foundations, dressed stones",
-      "bytes": 699462,
-      "sha256": "95101ca538c3eb27ba6abec0a47ed73f9d771b247488995a8d32b59972919041"
+      "bytes": 2095500,
+      "sha256": "9a59cf91ae945825a3a289d72c65531e7f141b91c3f6794a756b42e6706d3bb8"
     },
     {
       "url": "garabit-20-arch.ifczip",
       "load": true,
       "description": "Crescent arch, bracing, hinges, palees, central-deck supports",
-      "bytes": 2866187,
-      "sha256": "003b2f9b1cef96c4565b1c0cc6ea0e1f24d4943489bef01301c28c9f9985d8ac"
+      "bytes": 4002559,
+      "sha256": "f211e1ed64baa08e24bdf679ce28fc14b09b668670f51c066aca9c98a0bfa8b7"
     },
     {
       "url": "garabit-21-piers.ifczip",
       "load": true,
       "description": "Iron piers 1-5 with crowns, feet and tie rods",
-      "bytes": 2341867,
-      "sha256": "c971f6f50b0336a0c73da55034db4491ceb3acb2a4816a20a1381f7487f2b8e1"
+      "bytes": 2839804,
+      "sha256": "076369e52607efd0c8198bbf29bec5885d9bb9006260691d6e85b30cd4e7adda"
     },
     {
       "url": "garabit-22-deck.ifczip",
       "load": true,
       "description": "Three lattice box-girder decks, floor, bracing, walkway, bearings",
-      "bytes": 1756680,
-      "sha256": "58512d6599da737f9715afe2d7481f1b03e342df609ad007c97dbfe37d73081d"
+      "bytes": 2032132,
+      "sha256": "ff2c737a05babb9045dfea555528a60890a9b8b11810fc64eb866c6b2b2dd7aa"
     },
     {
       "url": "garabit-40-rivets-piers.ifczip",
       "load": true,
       "description": "Rivets and riveted connections of the iron piers",
-      "bytes": 5286323,
-      "sha256": "dc26b5c085fafcaff5e7c971a3109e08d299b5705ea32701e55d09dcb87162ed"
+      "bytes": 5732007,
+      "sha256": "df10851ee2a8f447342148e5e0db90389626f722d8bfed2765d0b21e0f9bb70c"
     },
     {
       "url": "garabit-41-rivets-arch.ifczip",
       "load": true,
       "description": "Rivets and riveted connections of the arch",
-      "bytes": 7255849,
-      "sha256": "27e1a9347ead4f81a4fc9001edab4cfa305148a78a790182b5840d1ea8c29777"
+      "bytes": 7641252,
+      "sha256": "98cec96b813822cb8c31ede77355c083154557caac171430c4957bc30104b3ae"
     },
     {
       "url": "garabit-42-rivets-deck.ifczip",
       "load": true,
       "description": "Rivets and riveted connections of the decks",
-      "bytes": 7835908,
-      "sha256": "3c5b46798d50a36a975d2501842d02571a695ba324b4dbcba144058e00da7931"
+      "bytes": 8154640,
+      "sha256": "1966d7e44539e44f1eabe1e43e8ec88e29f3b8459ed40b76ae07d0d2c4693ad6"
     }
   ]
 }
